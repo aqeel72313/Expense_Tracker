@@ -166,10 +166,7 @@ class _HistoryScreenState extends State<HistoryScreen>{
                                   style: TextStyle(
                                     fontSize: 17,
                                     fontWeight: FontWeight.bold,
-                                    color: Theme
-                                        .of(context)
-                                        .colorScheme
-                                        .primary,
+                                    color: Theme.of(context).colorScheme.primary,
                                   ),
                                 ),
                                 const SizedBox(height: 3),
@@ -177,10 +174,7 @@ class _HistoryScreenState extends State<HistoryScreen>{
                                   expense.category,
                                   style: TextStyle(
                                     fontSize: 14,
-                                    color: Theme
-                                        .of(context)
-                                        .colorScheme
-                                        .primary,
+                                    color: Theme.of(context).colorScheme.primary,
                                   ),
                                 ),
                                 const SizedBox(height: 3),
