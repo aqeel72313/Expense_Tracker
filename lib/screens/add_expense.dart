@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 // .. means lib folder ke bahir aa kr models folder ma navigate kro
 import '../models/expense.dart';
+// generate unique ID for each expense
+import 'package:uuid/uuid.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   final List<Expense> expenses;
@@ -33,7 +35,7 @@ DateTime? selectedDate;
       selectedDate = widget.expenseToEdit!.date;
     }
   }
-
+final uuid = Uuid();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -323,6 +325,7 @@ DateTime? selectedDate;
                   }
                   if (widget.expenseToEdit == null){
                     final expense = Expense(
+                      id: uuid.v4(),
                       title: titleController.text,
                       amount: int.parse(amountController.text),
                       category: selectedCategory,
@@ -330,13 +333,18 @@ DateTime? selectedDate;
                     );
                   widget.expenses.add(expense);
                 } else{
-                    final index = widget.expenses.indexOf(widget.expenseToEdit!);
-                    widget.expenses[index] = Expense(
-                      title: titleController.text,
-                      amount: int.parse(amountController.text),
-                      category: selectedCategory,
-                      date: selectedDate!,
+                    final index = widget.expenses.indexWhere(
+                        (expense) => expense.id == widget.expenseToEdit!.id,
                     );
+                    if (index != -1) {
+                      widget.expenses[index] = Expense(
+                        id: widget.expenseToEdit!.id,
+                        title: titleController.text,
+                        amount: int.parse(amountController.text),
+                        category: selectedCategory,
+                        date: selectedDate!,
+                      );
+                    }
                   }
                   Navigator.pop(context, true);
 
