@@ -483,7 +483,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
                                  if (confirm == true) {
                                    setState(() {
-                                     widget.expenses.remove(expense);
+                                     widget.expenses.removeWhere(
+                                         (item) => item.id == expense.id,
+                                     );
                                    });
                                  }
                                },

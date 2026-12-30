@@ -245,7 +245,9 @@ class _HistoryScreenState extends State<HistoryScreen>{
                                 );
                                 if(confirm == true){
                                   setState(() {
-                                    widget.expenses.remove(expense);
+                                    widget.expenses.removeWhere(
+                                        (item) => item.id == expense.id,
+                                    );
                                   });
                                 }
                               },
