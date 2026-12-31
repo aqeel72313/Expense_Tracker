@@ -332,7 +332,6 @@ final uuid = Uuid();
                       date: selectedDate!,
                     );
                   widget.expenses.add(expense);
-                  print("New Expense ID: ${expense.id}");
                 } else{
                     final index = widget.expenses.indexWhere(
                         (expense) => expense.id == widget.expenseToEdit!.id,
@@ -348,7 +347,6 @@ final uuid = Uuid();
                     }
                   }
                   Navigator.pop(context, true);
-
                 },
                 child: Text(
                   widget.expenseToEdit == null ? "Save" :  "Edit",
